@@ -667,6 +667,12 @@ Skip them in CI fast-feedback loops with `go test -short ./plugins/...`.
 > different vendors to different building blocks without writing auth
 > logic from scratch. The [Microsoft SAM with Mux tutorial](../tutorials/microsoft-sam-mux.md) walks through the full setup end-to-end.
 >
+> **Rejected tokens:** When the target answers `401`, the building blocks
+> discard the cached token so the next request gets a new one. If your plugin
+> wraps a building block and has its own `ModifyResponse`, forward the call to
+> the block's [`CredentialRejected`](../reference/contrib-plugins.md#rejectedcredentialhandler),
+> or embed `*contrib.Mux` without overriding `ModifyResponse`.
+>
 > **Initial token setup:** Refresh token building blocks require a pre-seeded
 > token store. See [Onboarding Refresh Tokens](onboarding-refresh-tokens.md)
 > for how to bootstrap the first token using the `chaperone-onboard` CLI.
